@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex VIP - Descarga Oficial</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --accent: #00F0FF;
+      --accent-hover: #33f3ff;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 440px;
+      width: 100%;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      text-align: center;
+      border: 1px solid rgba(0, 240, 255, 0.15);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    p.subtitle { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 24px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #0a0a0a; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-whatsapp { background: #25D366; color: #111; }
+    .steps {
+      text-align: left;
+      background: #161616;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 20px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .steps h3 { color: #fff; font-size: 14px; margin-bottom: 10px; }
+    .steps ol { padding-left: 18px; line-height: 1.6; }
+    details {
+      text-align: left;
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid #2e2e2e;
+      padding-top: 14px;
+    }
+    summary { cursor: pointer; color: #fff; font-weight: 600; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">DESCARGA OFICIAL</span>
+    <h1>Apex VIP</h1>
+    <p class="subtitle">Música sin límites y sin anuncios. Descarga la app y solicita tu token de activación por WhatsApp.</p>
+
+   <a class="btn btn-primary" href="https://github.com/milo3155-svg/apex-downloads/releases/download/apex-vip-latest/Apex-VIP-Android.apk" target="_blank">
+      1. Descargar App (Android APK)
+    </a>
+
+    <a class="btn btn-whatsapp" id="btn-wa" href="#" target="_blank">
+      2. Solicitar activación por WhatsApp
+    </a>
+
+    <div class="steps">
+      <h3>¿Cómo instalar?</h3>
+      <ol>
+        <li>Descarga el archivo <strong>APK</strong> con el botón azul.</li>
+        <li>Ábrelo y permite <em>"Instalar desde orígenes desconocidos"</em> si Android lo solicita.</li>
+        <li>Abre la app y solicítanos tu token de acceso por WhatsApp.</li>
+      </ol>
+    </div>
+
+    <details id="terminos">
+      <summary>Términos y Condiciones de Uso</summary>
+      <p style="line-height: 1.5; margin-top: 6px;">
+        El acceso a Apex VIP funciona mediante tokens personales vinculados al identificador único (Android ID) de un solo dispositivo. El uso indebido, distribución no autorizada de credenciales o manipulación de la aplicación resultará en la revocación del acceso sin previo aviso.
+      </p>
+    </details>
+  </div>
+
+  <script>
+    // REEMPLAZA CON TU NUEVO NÚMERO DE WHATSAPP BUSINESS (EJ. 525512345678)
+    const TELEFONO_SOPORTE = "525654037919";
+
+    const mensaje = encodeURIComponent(
+      "Hola, ya descargué Apex VIP y quiero información de planes para activar mi acceso."
+    );
+    document.getElementById("btn-wa").href = `https://wa.me/${TELEFONO_SOPORTE}?text=${mensaje}`;
+
+    // Si entran directo con #terminos, abre los términos automáticamente
+    if (window.location.hash === "#terminos") {
+      document.getElementById("terminos").open = true;
+    }
+  </script>
+</body>
+</html>
