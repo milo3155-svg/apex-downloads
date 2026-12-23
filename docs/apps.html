@@ -11,6 +11,8 @@
       --surface-border: rgba(255, 255, 255, 0.08);
       --accent: #00F0FF;
       --accent-soft: rgba(0, 240, 255, 0.12);
+      --amber: #ffc107;
+      --green: #4ade80;
       --text: #ffffff;
       --muted: #a6a6a6;
       --disabled-bg: #242424;
@@ -67,7 +69,7 @@
       color: var(--muted);
       font-size: 14px;
       line-height: 1.55;
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto;
     }
 
@@ -86,6 +88,10 @@
       flex-direction: column;
       gap: 14px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .card.featured {
+      border-color: rgba(255, 193, 7, 0.32);
     }
 
     .card-head {
@@ -145,6 +151,12 @@
       padding: 3px 10px;
     }
 
+    .status-pill.available {
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.12);
+      border-color: rgba(74, 222, 128, 0.32);
+    }
+
     .status-dot {
       width: 6px;
       height: 6px;
@@ -152,11 +164,31 @@
       background: #ffd166;
     }
 
+    .status-pill.available .status-dot {
+      background: var(--green);
+    }
+
     .app-desc {
       color: var(--muted);
       font-size: 13.5px;
       line-height: 1.5;
       flex: 1;
+    }
+
+    .app-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .app-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #d4d4d4;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 3px 9px;
     }
 
     .btn-download {
@@ -168,18 +200,44 @@
       color: var(--disabled-text);
       font-size: 13.5px;
       font-weight: 700;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       cursor: not-allowed;
       user-select: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-download.active {
+      background: var(--amber);
+      color: #0d0d0d;
+      border-color: rgba(255, 193, 7, 0.6);
+      cursor: pointer;
+    }
+
+    .btn-download.active:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
 
     .btn-download svg {
       width: 16px;
       height: 16px;
       flex-shrink: 0;
+    }
+
+    .release-link {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .release-link:hover {
+      color: var(--amber);
     }
 
     footer {
@@ -211,8 +269,10 @@
     }
 
     .footnote {
-      color: #666666;
+      color: #777777;
       font-size: 12px;
+      line-height: 1.5;
+      max-width: 520px;
     }
   </style>
 </head>
@@ -221,7 +281,7 @@
     <header>
       <span class="eyebrow">ECOSISTEMA APEX</span>
       <h1>Conoce nuestras apps</h1>
-      <p>Explora las aplicaciones de nuestra suite. Próximamente habilitaremos las descargas directas y videos demostrativos aquí.</p>
+      <p>Explora las aplicaciones de nuestra suite. Descarga las versiones oficiales directamente y mantente al día con los próximos lanzamientos.</p>
     </header>
 
     <section class="grid" aria-label="Catálogo de aplicaciones">
@@ -269,26 +329,43 @@
         </button>
       </article>
 
-      <!-- Bóveda -->
-      <article class="card">
+      <!-- Apex Bóveda -->
+      <article class="card featured">
         <div class="card-head">
           <div class="app-icon" style="border-color: rgba(255, 183, 3, 0.38);">
             <img src="assets/apex-boveda-icon.jpg" alt="Ícono de Apex Bóveda" />
           </div>
           <div class="app-meta">
             <h2 class="app-name">Apex Bóveda</h2>
-            <span class="status-pill"><span class="status-dot"></span>Próximamente</span>
+            <span class="status-pill available"><span class="status-dot"></span>Disponible · v1.3.2</span>
           </div>
         </div>
-        <p class="app-desc">Administrador de archivos y bóveda privada para organizar y proteger tus documentos y contenido personal.</p>
-        <button class="btn-download" type="button" disabled aria-disabled="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <p class="app-desc">Explorador local 100% offline con bóveda cifrada AES-256-GCM, miniaturas privadas, PIN señuelo y desbloqueo biométrico.</p>
+        <div class="app-tags">
+          <span class="app-tag">100% offline</span>
+          <span class="app-tag">AES-256-GCM</span>
+          <span class="app-tag">Android 6+</span>
+        </div>
+        <a
+          class="btn-download active"
+          href="https://github.com/milo3155-svg/local-explorer-app/releases/latest/download/app-prod-release.apk"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          Descargar · Próximamente
-        </button>
+          Descargar APK · Android
+        </a>
+        <a
+          class="release-link"
+          href="https://github.com/milo3155-svg/local-explorer-app/releases/latest"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver notas de versión y cambios →
+        </a>
       </article>
     </section>
 
@@ -296,7 +373,7 @@
       <a class="wa-link" id="btn-wa-info" href="#" target="_blank" rel="noopener noreferrer">
         ¿Quieres más información? Escríbenos por WhatsApp
       </a>
-      <p class="footnote">Videos de demostración y enlaces de descarga disponibles muy pronto.</p>
+      <p class="footnote">Para instalar en Android, abre el APK descargado y permite la instalación desde tu navegador. Apex Bóveda no solicita permiso de Internet.</p>
     </footer>
   </main>
 
