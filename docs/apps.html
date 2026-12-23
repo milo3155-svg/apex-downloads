@@ -91,7 +91,7 @@
     }
 
     .card.featured {
-      border-color: rgba(255, 193, 7, 0.32);
+      border-color: rgba(255, 193, 7, 0.34);
     }
 
     .card-head {
@@ -118,12 +118,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .app-icon svg {
-      width: 32px;
-      height: 32px;
-      color: var(--accent);
     }
 
     .app-meta {
@@ -157,15 +151,17 @@
       border-color: rgba(74, 222, 128, 0.32);
     }
 
+    .status-pill.installed {
+      color: var(--accent);
+      background: rgba(0, 240, 255, 0.12);
+      border-color: rgba(0, 240, 255, 0.32);
+    }
+
     .status-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #ffd166;
-    }
-
-    .status-pill.available .status-dot {
-      background: var(--green);
+      background: currentColor;
     }
 
     .app-desc {
@@ -211,9 +207,9 @@
     }
 
     .btn-download.active {
-      background: var(--amber);
+      background: var(--btn-accent, var(--amber));
       color: #0d0d0d;
-      border-color: rgba(255, 193, 7, 0.6);
+      border-color: transparent;
       cursor: pointer;
     }
 
@@ -228,16 +224,33 @@
       flex-shrink: 0;
     }
 
-    .release-link {
-      text-align: center;
+    .card-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .secondary-link {
       font-size: 12px;
       color: var(--muted);
       text-decoration: none;
       transition: color 0.15s ease;
     }
 
-    .release-link:hover {
-      color: var(--amber);
+    .secondary-link:hover {
+      color: var(--text);
+    }
+
+    .state-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 18px;
+      font-size: 14px;
     }
 
     footer {
@@ -279,94 +292,13 @@
 <body>
   <main class="wrapper">
     <header>
-      <span class="eyebrow">ECOSISTEMA APEX</span>
+      <span class="eyebrow" id="ecosystem-eyebrow">ECOSISTEMA APEX</span>
       <h1>Conoce nuestras apps</h1>
       <p>Explora las aplicaciones de nuestra suite. Descarga las versiones oficiales directamente y mantente al día con los próximos lanzamientos.</p>
     </header>
 
-    <section class="grid" aria-label="Catálogo de aplicaciones">
-      <!-- Apex VIP -->
-      <article class="card">
-        <div class="card-head">
-          <div class="app-icon">
-            <img src="assets/apex-vip-icon.png" alt="Ícono de Apex VIP" />
-          </div>
-          <div class="app-meta">
-            <h2 class="app-name">Apex VIP</h2>
-            <span class="status-pill"><span class="status-dot"></span>Próximamente</span>
-          </div>
-        </div>
-        <p class="app-desc">Música sin anuncios, reproducción en segundo plano y descargas offline en Android.</p>
-        <button class="btn-download" type="button" disabled aria-disabled="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          Descargar · Próximamente
-        </button>
-      </article>
-
-      <!-- Apex TV -->
-      <article class="card">
-        <div class="card-head">
-          <div class="app-icon">
-            <img src="assets/apex-tv-icon.jpg" alt="Ícono de Apex TV" />
-          </div>
-          <div class="app-meta">
-            <h2 class="app-name">Apex TV</h2>
-            <span class="status-pill"><span class="status-dot"></span>Próximamente</span>
-          </div>
-        </div>
-        <p class="app-desc">Entretenimiento, canales y contenido bajo demanda para Android y Windows.</p>
-        <button class="btn-download" type="button" disabled aria-disabled="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          Descargar · Próximamente
-        </button>
-      </article>
-
-      <!-- Apex Bóveda -->
-      <article class="card featured">
-        <div class="card-head">
-          <div class="app-icon" style="border-color: rgba(255, 183, 3, 0.38);">
-            <img src="assets/apex-boveda-icon.jpg" alt="Ícono de Apex Bóveda" />
-          </div>
-          <div class="app-meta">
-            <h2 class="app-name">Apex Bóveda</h2>
-            <span class="status-pill available"><span class="status-dot"></span>Disponible · v1.3.2</span>
-          </div>
-        </div>
-        <p class="app-desc">Explorador local 100% offline con bóveda cifrada AES-256-GCM, miniaturas privadas, PIN señuelo y desbloqueo biométrico.</p>
-        <div class="app-tags">
-          <span class="app-tag">100% offline</span>
-          <span class="app-tag">AES-256-GCM</span>
-          <span class="app-tag">Android 6+</span>
-        </div>
-        <a
-          class="btn-download active"
-          href="https://github.com/milo3155-svg/local-explorer-app/releases/latest/download/app-prod-release.apk"
-          rel="noopener noreferrer"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          Descargar APK · Android
-        </a>
-        <a
-          class="release-link"
-          href="https://github.com/milo3155-svg/local-explorer-app/releases/latest"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Ver notas de versión y cambios →
-        </a>
-      </article>
+    <section class="grid" id="apps-grid" aria-label="Catálogo de aplicaciones">
+      <div class="state-box">Cargando catálogo de aplicaciones...</div>
     </section>
 
     <footer>
@@ -378,11 +310,170 @@
   </main>
 
   <script>
-    const TELEFONO_SOPORTE = "525654037919";
-    const mensaje = encodeURIComponent(
-      "Hola, quiero información sobre las aplicaciones del ecosistema Apex."
-    );
-    document.getElementById("btn-wa-info").href = `https://wa.me/${TELEFONO_SOPORTE}?text=${mensaje}`;
+    const DOWNLOAD_ICON_SVG = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>`;
+
+    const currentAppId = new URLSearchParams(window.location.search).get("current");
+
+    function buildAppCard(app) {
+      const isAvailable = app.status === "available" && Boolean(app.downloadUrl);
+      const isCurrent = Boolean(currentAppId && app.id === currentAppId);
+
+      const card = document.createElement("article");
+      card.className = isAvailable ? "card featured" : "card";
+      if (isAvailable && app.accentColor) {
+        card.style.borderColor = `${app.accentColor}55`;
+      }
+
+      // Header
+      const head = document.createElement("div");
+      head.className = "card-head";
+
+      const iconWrap = document.createElement("div");
+      iconWrap.className = "app-icon";
+      if (app.accentColor) {
+        iconWrap.style.borderColor = `${app.accentColor}60`;
+      }
+      const img = document.createElement("img");
+      img.src = app.icon;
+      img.alt = `Ícono de ${app.name}`;
+      iconWrap.appendChild(img);
+
+      const meta = document.createElement("div");
+      meta.className = "app-meta";
+
+      const nameEl = document.createElement("h2");
+      nameEl.className = "app-name";
+      nameEl.textContent = app.name;
+
+      const pill = document.createElement("span");
+      const dot = document.createElement("span");
+      dot.className = "status-dot";
+      pill.appendChild(dot);
+
+      if (isCurrent) {
+        pill.className = "status-pill installed";
+        pill.appendChild(document.createTextNode(app.version ? `Instalada · v${app.version}` : "Instalada"));
+      } else if (isAvailable) {
+        pill.className = "status-pill available";
+        pill.appendChild(document.createTextNode(app.version ? `Disponible · v${app.version}` : "Disponible"));
+      } else {
+        pill.className = "status-pill";
+        pill.appendChild(document.createTextNode("Próximamente"));
+      }
+
+      meta.appendChild(nameEl);
+      meta.appendChild(pill);
+      head.appendChild(iconWrap);
+      head.appendChild(meta);
+      card.appendChild(head);
+
+      // Description
+      const desc = document.createElement("p");
+      desc.className = "app-desc";
+      desc.textContent = app.description || "";
+      card.appendChild(desc);
+
+      // Tags
+      if (Array.isArray(app.tags) && app.tags.length > 0) {
+        const tagsWrap = document.createElement("div");
+        tagsWrap.className = "app-tags";
+        for (const tag of app.tags) {
+          const span = document.createElement("span");
+          span.className = "app-tag";
+          span.textContent = tag;
+          tagsWrap.appendChild(span);
+        }
+        card.appendChild(tagsWrap);
+      }
+
+      // Action button
+      if (isAvailable) {
+        const link = document.createElement("a");
+        link.className = "btn-download active";
+        if (app.accentColor) {
+          link.style.setProperty("--btn-accent", app.accentColor);
+        }
+        link.href = app.downloadUrl;
+        link.rel = "noopener noreferrer";
+        link.innerHTML = DOWNLOAD_ICON_SVG;
+        link.appendChild(document.createTextNode(isCurrent ? "Descargar actualización" : "Descargar APK"));
+        card.appendChild(link);
+      } else {
+        const btn = document.createElement("button");
+        btn.className = "btn-download";
+        btn.type = "button";
+        btn.disabled = true;
+        btn.setAttribute("aria-disabled", "true");
+        btn.innerHTML = DOWNLOAD_ICON_SVG;
+        btn.appendChild(document.createTextNode("Descargar · Próximamente"));
+        card.appendChild(btn);
+      }
+
+      // Optional secondary links (release notes / demo)
+      if (app.releaseNotesUrl || app.demoUrl) {
+        const linksWrap = document.createElement("div");
+        linksWrap.className = "card-links";
+        if (app.releaseNotesUrl) {
+          const notes = document.createElement("a");
+          notes.className = "secondary-link";
+          notes.href = app.releaseNotesUrl;
+          notes.target = "_blank";
+          notes.rel = "noopener noreferrer";
+          notes.textContent = "Ver novedades →";
+          linksWrap.appendChild(notes);
+        }
+        if (app.demoUrl) {
+          const demo = document.createElement("a");
+          demo.className = "secondary-link";
+          demo.href = app.demoUrl;
+          demo.target = "_blank";
+          demo.rel = "noopener noreferrer";
+          demo.textContent = "Ver demo →";
+          linksWrap.appendChild(demo);
+        }
+        card.appendChild(linksWrap);
+      }
+
+      return card;
+    }
+
+    async function loadCatalog() {
+      const grid = document.getElementById("apps-grid");
+      try {
+        const res = await fetch("./apps.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (data.ecosystemName) {
+          document.getElementById("ecosystem-eyebrow").textContent = data.ecosystemName.toUpperCase();
+        }
+
+        if (data.support && data.support.whatsappPhone) {
+          const msg = encodeURIComponent(
+            data.support.whatsappMessage || "Hola, quiero información sobre las aplicaciones del ecosistema Apex."
+          );
+          document.getElementById("btn-wa-info").href = `https://wa.me/${data.support.whatsappPhone}?text=${msg}`;
+        }
+
+        grid.innerHTML = "";
+        for (const app of data.apps || []) {
+          grid.appendChild(buildAppCard(app));
+        }
+      } catch (err) {
+        grid.innerHTML = "";
+        const box = document.createElement("div");
+        box.className = "state-box";
+        box.textContent = "No se pudo cargar el catálogo en este momento. Recarga la página o contáctanos por WhatsApp.";
+        grid.appendChild(box);
+      }
+    }
+
+    loadCatalog();
   </script>
 </body>
 </html>
