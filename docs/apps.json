@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-23",
+  "ecosystemName": "Ecosistema Apex",
+  "catalogUrl": "https://milo3155-svg.github.io/apex-downloads/apps.html",
+  "assetsBaseUrl": "https://milo3155-svg.github.io/apex-downloads/",
+  "support": {
+    "whatsappPhone": "525654037919",
+    "whatsappMessage": "Hola, quiero información sobre las aplicaciones del ecosistema Apex."
+  },
+  "apps": [
+    {
+      "id": "apex-vip",
+      "name": "Apex VIP",
+      "description": "Música sin anuncios, reproducción en segundo plano y descargas offline en Android.",
+      "icon": "assets/apex-vip-icon.png",
+      "accentColor": "#00F0FF",
+      "status": "coming_soon",
+      "version": null,
+      "platform": "Android",
+      "tags": [
+        "Sin anuncios",
+        "Offline",
+        "Android"
+      ],
+      "downloadUrl": null,
+      "releaseNotesUrl": null,
+      "demoUrl": null
+    },
+    {
+      "id": "apex-tv",
+      "name": "Apex TV",
+      "description": "Entretenimiento, canales y contenido bajo demanda para Android y Windows.",
+      "icon": "assets/apex-tv-icon.jpg",
+      "accentColor": "#00F0FF",
+      "status": "coming_soon",
+      "version": null,
+      "platform": "Android y Windows",
+      "tags": [
+        "Canales",
+        "Bajo demanda",
+        "Android / Windows"
+      ],
+      "downloadUrl": null,
+      "releaseNotesUrl": null,
+      "demoUrl": null
+    },
+    {
+      "id": "apex-boveda",
+      "name": "Apex Bóveda",
+      "description": "Explorador local 100% offline con bóveda cifrada AES-256-GCM, miniaturas privadas, PIN señuelo y desbloqueo biométrico.",
+      "icon": "assets/apex-boveda-icon.jpg",
+      "accentColor": "#FFC107",
+      "status": "available",
+      "version": "1.3.2",
+      "platform": "Android 6+",
+      "tags": [
+        "100% offline",
+        "AES-256-GCM",
+        "Android 6+"
+      ],
+      "downloadUrl": "https://github.com/milo3155-svg/local-explorer-app/releases/latest/download/app-prod-release.apk",
+      "releaseNotesUrl": "https://github.com/milo3155-svg/local-explorer-app/releases/latest",
+      "demoUrl": null
+    }
+  ]
+}
